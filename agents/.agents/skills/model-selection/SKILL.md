@@ -24,7 +24,7 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 - Spawn a model only on a machine where `bb provider models <provider> --machine <machine>` lists it; it reaches boxes through bb-box tools. If no machine lists it, tell the owner; do not substitute, except the worker fallback.
 - Out of quota: do not switch model, except the worker fallback; tell the owner.
 
-## Delegate
+## Orchestration
 
 An orchestrator does it itself if the brief would take longer than the change, or it is under about 50 lines in files it has read. Otherwise it delegates, with a check the worker can run and the design already decided.
 
