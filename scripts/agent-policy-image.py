@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Keep the bb-box project image agent-policy in step with agent-policy.py.
 
-The image runs agent-policy.py for the box user on every new Linux box of
-every BB project, so new boxes start with blocking question tools off.
+The image runs agent-policy.py for the box user, and its Codex system hook
+step as root, on every new Linux box of every BB project, so new boxes start
+with blocking question tools off.
 This rebuilds the image's script from agent-policy.py next to this file and
 sets the image again when the script changed or a project is missing.
 It changes nothing when the image is current.
@@ -37,16 +38,17 @@ def build():
         POLICY.read_text().rstrip("\n"),
         "AGENT_POLICY_EOF",
         "chmod 755 /usr/local/share/agent-policy/agent-policy.py",
+        "python3 -I /usr/local/share/agent-policy/agent-policy.py --codex-system",
         "for u in box; do",
         '  h=$(getent passwd "$u" | cut -d: -f6) || continue',
         '  [ -n "$h" ] && [ -d "$h" ] || continue',
-        '  runuser -u "$u" -- env HOME="$h" python3 -I /usr/local/share/agent-policy/agent-policy.py --agy',
+        '  runuser -u "$u" -- env HOME="$h" python3 -I /usr/local/share/agent-policy/agent-policy.py --all',
         "done",
     ]) + "\n"
     check = "\n".join([
         "#!/bin/sh",
         "set -eu",
-        "python3 -I /usr/local/share/agent-policy/agent-policy.py --check --agy",
+        "python3 -I /usr/local/share/agent-policy/agent-policy.py --check --all",
     ]) + "\n"
     return setup, check
 
