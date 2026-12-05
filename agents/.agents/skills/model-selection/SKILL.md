@@ -1,13 +1,14 @@
 ---
 name: model-selection
-description: Choose the model, reasoning level and BB provider for a role (orchestrator, worker, reviewer), and decide when to delegate, review or escalate. Use before spawning a thread or subagent, or when a worker keeps failing.
+description: Choose the model, reasoning level and BB provider for a role (main session, orchestrator, worker, reviewer), and decide when to delegate, review or escalate. Use before spawning a thread or subagent, or when a worker keeps failing.
 ---
 
 # Select models
 
 | role | model | spawn with |
 |---|---|---|
-| Orchestrator | Opus 5.5 or Fable 5.2 | The owner starts it |
+| Main session | Fable 5.2 or Opus 5.5 | The owner starts it |
+| Orchestrator | Opus 5.5 | `--provider claude-code --model claude-opus-5-5 --reasoning-level high` |
 | Worker, open-ended | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
 | Worker, well-defined | Sol 6.1 | `--provider codex --model gpt-6.1-sol --reasoning-level high --service-tier fast` |
 | Worker, ML and optimisation | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
@@ -17,6 +18,7 @@ description: Choose the model, reasoning level and BB provider for a role (orche
 | Reviewer, third proposal | Astra 6.2 | `--provider codex --model gpt-6.2-astra --reasoning-level high` |
 | Reviewer, ML and optimisation | Gemini 4 Carbon | `--provider acp-antigravity --model gemini-4-carbon --reasoning-level high` |
 
+- Main session: the captain. It starts orchestrators and relays their questions, writes no code, and explains things to the owner as to a five-year-old.
 - Quota, scarcest first: Fable, Opus, Astra, Carbon, Sol, Neon. Volume goes to the workers.
 - Use no other model. Never spawn Opus or Fable to build, Fable above medium, or any model at max, unless the owner asks.
 - Worker fallback: when the well-defined worker is unavailable, the open-ended worker takes its tasks.
@@ -25,7 +27,7 @@ description: Choose the model, reasoning level and BB provider for a role (orche
 
 ## Delegate
 
-Do it yourself if the brief would take longer than the change, or it is under about 50 lines in files you have read. Otherwise delegate, with a check the worker can run and the design already decided.
+An orchestrator does it itself if the brief would take longer than the change, or it is under about 50 lines in files it has read. Otherwise it delegates, with a check the worker can run and the design already decided.
 
 ## QA
 
@@ -40,7 +42,7 @@ Spawn all reviewers fresh, whoever wrote the work or orchestrates the thread. Gi
 ## Escalate
 
 1. A worker fails twice: the orchestrator does it.
-2. Opus orchestrator stuck on a checkable task: spawn Opus at xhigh on that task alone.
+2. Orchestrator stuck on a checkable task: spawn Opus at xhigh on that task alone.
 3. Still stuck, or a review is disputed: raise Astra to xhigh on that question.
 
 Report any escalation and why.
