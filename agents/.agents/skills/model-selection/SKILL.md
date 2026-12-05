@@ -14,8 +14,8 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 | Worker, ML and optimisation | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
 | QA | Opus 5.5 | `--provider claude-code --model claude-opus-5-5 --reasoning-level high` |
 | Reviewer | Fable 5.2 | `--provider claude-code --model claude-fable-5-2 --reasoning-level medium` |
-| Reviewer, second proposal | Gemini 4 Carbon | `--provider acp-antigravity --model gemini-4-carbon --reasoning-level high` |
-| Reviewer, third proposal | Astra 6.2 | `--provider codex --model gpt-6.2-astra --reasoning-level high` |
+| Reviewer | Gemini 4 Carbon | `--provider acp-antigravity --model gemini-4-carbon --reasoning-level high` |
+| Reviewer | Astra 6.2 | `--provider codex --model gpt-6.2-astra --reasoning-level high` |
 | Reviewer, ML and optimisation | Gemini 4 Carbon | `--provider acp-antigravity --model gemini-4-carbon --reasoning-level high` |
 
 - Quota, scarcest first: Fable, Opus, Astra, Carbon, Sol, Neon. Volume goes to the workers.
@@ -38,4 +38,4 @@ Spawn the QA model to use what was built the way its users do, on a bb-box box o
 
 ## Review
 
-Review every change with fresh reviewers. Give them the change, not the thread's history.
+Review every change with two fresh reviewers picked at random. ML and optimisation work gets its own reviewer and one other at random. Give them the change, not the thread's history.
