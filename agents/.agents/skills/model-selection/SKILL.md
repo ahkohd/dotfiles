@@ -36,6 +36,6 @@ Spawn the QA model to use what was built the way its users do, on a bb-box box o
 
 ## Review
 
-The orchestrator reads every worker diff and runs its check. Add reviewers when a change touches a public API, stored data, auth, concurrency or a migration, is over about 300 lines, or is disputed.
+Add reviewers when a change touches a public API, stored data, auth, concurrency or a migration, is over about 300 lines, or is disputed.
 
 Spawn all reviewers fresh, whoever wrote the work or orchestrates the thread. Give them the change, not the thread's history.
