@@ -23,15 +23,6 @@ description: Choose the model, reasoning level and BB provider for a role (orche
 - Spawn a model only on a machine where `bb provider models <provider> --machine <machine>` lists it; it reaches boxes through bb-box tools. If no machine lists it, tell the owner; do not substitute, except the worker fallback.
 - Out of quota: do not switch model, except the worker fallback; tell the owner.
 
-## Orchestrator
-
-Opus is strongest when the work can be checked: a test, a benchmark, a spec. Fable is strongest when it cannot: experiments, unclear direction, new design.
-
-You orchestrate the thread you are in. Do not respawn it on the other model.
-
-- Opus orchestrator with no check for the next step: ask Fable for the direction, then carry on.
-- Fable orchestrator: set the direction, then brief out each piece as soon as it has a check.
-
 ## Delegate
 
 Do it yourself if the brief would take longer than the change, or it is under about 50 lines in files you have read. Otherwise delegate, with a check the worker can run and the design already decided.
