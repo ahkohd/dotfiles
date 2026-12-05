@@ -19,7 +19,7 @@ description: Choose the model, reasoning level and BB provider for a role (lead,
 - Quota, scarcest first: Fable, Opus, Astra, Sol, Gemini. Volume goes to Neon and Sol.
 - Use no other model. Never spawn Opus or Fable to build, Fable above medium, or any model at max, unless the owner asks.
 - Spawn a model only on a machine where `bb provider models <provider> --machine <machine>` lists it; it reaches boxes through bb-box tools. If no machine lists it, tell the owner; do not substitute.
-- When a model runs out of quota, do not switch the role to another model, the fallback included. Tell the owner which model and role are waiting, and wait for the reset unless the owner says otherwise. Do not archive its threads: they carry on after the reset.
+- Out of quota: do not switch model; tell the owner.
 
 ## Lead
 
