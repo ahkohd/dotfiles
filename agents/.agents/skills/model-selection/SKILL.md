@@ -8,9 +8,9 @@ description: Choose the model, reasoning level and BB provider for a role (lead,
 | role | model | spawn with |
 |---|---|---|
 | Lead | Opus 5.5 or Fable 5.2 | The owner starts it |
-| Worker, open-ended tasks | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
-| Worker, well-defined tasks | Sol 6.1 | `--provider codex --model gpt-6.1-sol --reasoning-level high --service-tier fast` |
-| Worker, ML and optimisation tasks | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
+| Worker, open-ended | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
+| Worker, well-defined | Sol 6.1 | `--provider codex --model gpt-6.1-sol --reasoning-level high --service-tier fast` |
+| Worker, ML and optimisation | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
 | QA | Opus 5.5 | `--provider claude-code --model claude-opus-5-5 --reasoning-level high` |
 | Reviewer | Fable 5.2 | `--provider claude-code --model claude-fable-5-2 --reasoning-level medium` |
 | Reviewer, second proposal | Gemini 4 Carbon | `--provider acp-antigravity --model gemini-4-carbon --reasoning-level high` |
