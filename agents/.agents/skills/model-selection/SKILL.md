@@ -1,6 +1,6 @@
 ---
 name: model-selection
-description: Choose the model, reasoning level and BB provider for a role (lead, worker, reviewer), and decide when to delegate, review or escalate. Use before spawning a thread or subagent, or when a worker keeps failing.
+description: Choose the model, reasoning level and BB provider for a role (lead, worker, reviewer), including for ML and optimisation work, and decide when to delegate, review or escalate. Use before spawning a thread or subagent, or when a worker keeps failing.
 ---
 
 # Select models
@@ -15,9 +15,21 @@ description: Choose the model, reasoning level and BB provider for a role (lead,
 | Reviewer, second proposal | Gemini 4 Carbon | `--provider acp-antigravity --model gemini-4-carbon --reasoning-level high` |
 | Reviewer, third proposal | Astra 6.2 | `--provider codex --model gpt-6.2-astra --reasoning-level high` |
 
+For ML and optimisation work, see that section below: it has its own roster.
+
 - Quota, scarcest first: Fable, Opus, Astra, Sol, Gemini. Volume goes to Neon and Sol.
 - Use no other model. Never spawn Opus or Fable to build, Fable above medium, or any model at max, unless the owner asks.
 - Spawn a model only on a machine where `bb provider models <provider> --machine <machine>` lists it; it reaches boxes through bb-box tools. If no machine lists it, tell the owner; do not substitute.
+- When a model runs out of quota, do not switch the role to another model, the fallback included. Tell the owner which model and role are waiting, and wait for the reset unless the owner says otherwise. Do not archive its threads: they carry on after the reset.
+
+## ML and optimisation work
+
+| role | model | spawn with |
+|---|---|---|
+| Worker | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
+| Reviewer | Gemini 4 Carbon | `--provider acp-antigravity --model gemini-4-carbon --reasoning-level high` |
+
+Use no other model for this work.
 
 ## Lead
 
