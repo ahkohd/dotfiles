@@ -28,6 +28,8 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 
 An orchestrator does it itself if the brief would take longer than the change, or it is under about 50 lines in files it has read. Otherwise it delegates, with a check the worker can run and the design already decided.
 
+It spawns every thread with `--parent-self --lifecycle-owner-thread "$BB_THREAD_ID"`.
+
 With its first worker, an orchestrator creates an hourly `bb automation` that re-prompts its own thread (`--target-thread`) to check each worker: unstick a stuck one, archive one whose work is done. A worker waiting for quota stays. Delete the automation when the workstream ends.
 
 ## QA
