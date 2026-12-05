@@ -36,6 +36,4 @@ Spawn the QA model to use what was built the way its users do, on a bb-box box o
 
 ## Review
 
-Add reviewers when a change touches a public API, stored data, auth, concurrency or a migration, is over about 300 lines, or is disputed.
-
-Spawn all reviewers fresh, whoever wrote the work or orchestrates the thread. Give them the change, not the thread's history.
+Review every change with fresh reviewers. Give them the change, not the thread's history.
