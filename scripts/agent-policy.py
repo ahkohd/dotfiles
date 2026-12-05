@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Turn off agents' blocking question tools on this machine.
+
+A question tool waits for an answer with no timeout. An unattended or
+orchestrating agent then stops, and messages sent to it queue behind the
+question. With these tools off, agents ask in chat instead, where the person
+or a parent agent reads it.
+
+- Claude Code: adds AskUserQuestion to permissions.deny in
+  ~/.claude/settings.json. A bare tool name in a deny rule removes the tool
+  from Claude's context, so Claude never sees it.
+- Antigravity (agy): adds a PreToolUse hook to ~/.gemini/config/hooks.json
+  that denies ask_question and tells the agent to ask in its reply.
+  Written only where agy is installed or ~/.gemini/config exists.
+- Codex needs nothing: request_user_input works only in Plan mode.
+- Pi needs nothing: it has no question tool unless the ask extension in
+  extensions-available is enabled.
+
+Everything else in these files is left as it is; a changed file is backed up
+next to itself first. New Linux boxes get the same through the bb-box project
+image agent-policy (bb box image show agent-policy), which embeds this script;
+set it again after changing this file.
+
+Usage: python3 -I agent-policy.py [--check] [--agy]
+--check reports and changes nothing (exit 1 if something is missing).
+--agy writes the agy hook even where agy is not installed yet, as box images do.
+"""
+import datetime
+import json
+import os
+import pathlib
+import shutil
+import sys
+import tempfile
+
+HOME = pathlib.Path.home()
+CLAUDE_SETTINGS = HOME / ".claude" / "settings.json"
+CLAUDE_DENY = ["AskUserQuestion"]
+
+AGY_HOOKS = HOME / ".gemini" / "config" / "hooks.json"
+AGY_HOOK_NAME = "no-blocking-questions"
+AGY_REASON = ("ask_question is turned off: it blocks the conversation until someone answers. "
+              "Write the question in your reply instead, and carry on with the work you can do meanwhile.")
+AGY_DECISION = json.dumps({"decision": "deny", "reason": AGY_REASON}, separators=(",", ":"))
+if os.name == "nt":  # agy runs hook commands with cmd /c on Windows
+    AGY_COMMAND = "echo " + AGY_DECISION
+else:  # and with sh -c elsewhere
+    AGY_COMMAND = "cat >/dev/null; printf '%s\\n' '" + AGY_DECISION + "'"
+AGY_HOOK = {"PreToolUse": [{"matcher": "ask_question",
+                            "hooks": [{"type": "command", "command": AGY_COMMAND, "timeout": 10}]}]}
+
+
+def load(path):
+    real = path.resolve()
+    if not real.exists() or not real.read_text().strip():
+        return real, {}
+    data = json.loads(real.read_text())
+    if not isinstance(data, dict):
+        raise ValueError("not a JSON object")
+    return real, data
+
+
+def save(real, data):
+    real.parent.mkdir(parents=True, exist_ok=True)
+    if real.exists():
+        stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+        backup = real.with_name(f"{real.name}.bak-{stamp}")
+        backup.write_bytes(real.read_bytes())
+        os.chmod(backup, 0o600)
+    mode = real.stat().st_mode & 0o777 if real.exists() else 0o600
+    fd, tmp = tempfile.mkstemp(dir=real.parent, prefix=f".{real.stem}.", suffix=".json")
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=2)
+        fh.write("\n")
+    os.chmod(tmp, mode)
+    os.replace(tmp, real)
+
+
+def claude(check):
+    real, data = load(CLAUDE_SETTINGS)
+    deny = data.setdefault("permissions", {}).setdefault("deny", [])
+    missing = [t for t in CLAUDE_DENY if t not in deny]
+    if not missing:
+        return "claude: in place"
+    if check:
+        return "claude: MISSING deny " + ", ".join(missing)
+    deny.extend(missing)
+    save(real, data)
+    return "claude: added deny " + ", ".join(missing)
+
+
+def agy(check):
+    if "--agy" not in sys.argv[1:] and not (shutil.which("agy") or AGY_HOOKS.parent.is_dir()):
+        return "agy: not installed"
+    real, data = load(AGY_HOOKS)
+    if data.get(AGY_HOOK_NAME) == AGY_HOOK:
+        return "agy: in place"
+    if check:
+        return "agy: MISSING hook " + AGY_HOOK_NAME
+    data[AGY_HOOK_NAME] = AGY_HOOK
+    save(real, data)
+    return "agy: added hook " + AGY_HOOK_NAME
+
+
+def main():
+    check = "--check" in sys.argv[1:]
+    status = 0
+    for step in (claude, agy):
+        try:
+            line = step(check)
+        except (ValueError, json.JSONDecodeError) as e:
+            line, status = f"{step.__name__}: left unchanged, file is invalid ({e})", 2
+        if "MISSING" in line:
+            status = max(status, 1)
+        print(line)
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main())
