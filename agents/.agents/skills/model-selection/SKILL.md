@@ -32,7 +32,7 @@ With its first worker, an orchestrator creates an hourly `bb automation` that re
 
 ## QA
 
-Spawn the QA model for agentic end-to-end testing on a bb-box box of the target OS (see the `bb-box` skill).
+Spawn the QA model to use the product as a person would, clicking through the app or running the CLI, on a bb-box box of the target OS (see the `bb-box` skill).
 
 ## Review
 
