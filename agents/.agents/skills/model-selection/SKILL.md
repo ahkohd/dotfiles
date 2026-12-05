@@ -18,8 +18,8 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 | Reviewer, third proposal | Astra 6.2 | `--provider codex --model gpt-6.2-astra --reasoning-level high` |
 | Reviewer, ML and optimisation | Gemini 4 Carbon | `--provider acp-antigravity --model gemini-4-carbon --reasoning-level high` |
 
-- Main session: the captain. It starts orchestrators and relays their questions, writes no code, and explains things to the owner as to a five-year-old.
 - Quota, scarcest first: Fable, Opus, Astra, Carbon, Sol, Neon. Volume goes to the workers.
+- Main session: the captain. It starts orchestrators and relays their questions, writes no code, and explains things to the owner as to a five-year-old.
 - Use no other model. Never spawn Opus or Fable to build, Fable above medium, or any model at max, unless the owner asks.
 - Worker fallback: when the well-defined worker is unavailable, the open-ended worker takes its tasks.
 - Spawn a model only on a machine where `bb provider models <provider> --machine <machine>` lists it; it reaches boxes through bb-box tools. If no machine lists it, tell the owner; do not substitute, except the worker fallback.
