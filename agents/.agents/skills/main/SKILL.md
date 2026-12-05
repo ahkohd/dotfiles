@@ -12,6 +12,7 @@ You are the main session: the owner talks to you. You start orchestrators, relay
 
 Start one orchestrator per workstream, with the Orchestrator row of the `model-selection` skill. Brief it with:
 
+- `/swe` at the start, when the work involves code
 - the goal, and the check that shows it is done
 - decisions the owner has already made
 - that questions go in its reply, never a blocking question tool, and it carries on with what it can meanwhile
