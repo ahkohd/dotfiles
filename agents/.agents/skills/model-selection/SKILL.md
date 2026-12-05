@@ -38,4 +38,4 @@ Spawn the QA model to use what was built the way its users do, on a bb-box box o
 
 ## Review
 
-Review every change with two fresh reviewers picked at random. ML and optimisation work gets its own reviewer and one other at random. Give them the change, not the thread's history.
+Review every change with two different fresh reviewers, picked at random from those available. ML and optimisation work always gets its own reviewer plus one other; if its own reviewer is unavailable, tell the owner. Give them the change, not the thread's history.
