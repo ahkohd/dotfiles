@@ -1,13 +1,13 @@
 ---
 name: model-selection
-description: Choose the model, reasoning level and BB provider for a role (lead, worker, reviewer), and decide when to delegate, review or escalate. Use before spawning a thread or subagent, or when a worker keeps failing.
+description: Choose the model, reasoning level and BB provider for a role (orchestrator, worker, reviewer), and decide when to delegate, review or escalate. Use before spawning a thread or subagent, or when a worker keeps failing.
 ---
 
 # Select models
 
 | role | model | spawn with |
 |---|---|---|
-| Lead | Opus 5.5 or Fable 5.2 | The owner starts it |
+| Orchestrator | Opus 5.5 or Fable 5.2 | The owner starts it |
 | Worker, open-ended | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
 | Worker, well-defined | Sol 6.1 | `--provider codex --model gpt-6.1-sol --reasoning-level high --service-tier fast` |
 | Worker, ML and optimisation | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
@@ -23,14 +23,14 @@ description: Choose the model, reasoning level and BB provider for a role (lead,
 - Spawn a model only on a machine where `bb provider models <provider> --machine <machine>` lists it; it reaches boxes through bb-box tools. If no machine lists it, tell the owner; do not substitute, except the worker fallback.
 - Out of quota: do not switch model, except the worker fallback; tell the owner.
 
-## Lead
+## Orchestrator
 
 Opus is strongest when the work can be checked: a test, a benchmark, a spec. Fable is strongest when it cannot: experiments, unclear direction, new design.
 
-You lead the thread you are in. Do not respawn it on the other model.
+You orchestrate the thread you are in. Do not respawn it on the other model.
 
-- Opus lead with no check for the next step: ask Fable for the direction, then carry on.
-- Fable lead: set the direction, then brief out each piece as soon as it has a check.
+- Opus orchestrator with no check for the next step: ask Fable for the direction, then carry on.
+- Fable orchestrator: set the direction, then brief out each piece as soon as it has a check.
 
 ## Delegate
 
@@ -42,14 +42,14 @@ Spawn the QA model for agentic end-to-end testing on a bb-box box of the target 
 
 ## Review
 
-The lead reads every worker diff and runs its check. Add reviewers when a change touches a public API, stored data, auth, concurrency or a migration, is over about 300 lines, or is disputed.
+The orchestrator reads every worker diff and runs its check. Add reviewers when a change touches a public API, stored data, auth, concurrency or a migration, is over about 300 lines, or is disputed.
 
-Spawn all reviewers fresh, whoever wrote the work or leads the thread. Give them the change, not the thread's history.
+Spawn all reviewers fresh, whoever wrote the work or orchestrates the thread. Give them the change, not the thread's history.
 
 ## Escalate
 
-1. A worker fails twice: the lead does it.
-2. Opus lead stuck on a checkable task: spawn Opus at xhigh on that task alone.
+1. A worker fails twice: the orchestrator does it.
+2. Opus orchestrator stuck on a checkable task: spawn Opus at xhigh on that task alone.
 3. Still stuck, or a review is disputed: raise Astra to xhigh on that question.
 
 Report any escalation and why.
