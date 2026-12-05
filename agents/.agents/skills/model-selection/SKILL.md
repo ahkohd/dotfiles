@@ -9,17 +9,18 @@ description: Choose the model, reasoning level and BB provider for a role (lead,
 |---|---|---|
 | Lead | Opus 5.5 or Fable 5.2 | The owner starts it |
 | Worker, open-ended tasks | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
-| Worker, well-defined tasks (Neon if Sol is unavailable) | Sol 6.1 | `--provider codex --model gpt-6.1-sol --reasoning-level high --service-tier fast` |
+| Worker, well-defined tasks (fallback: open-ended worker) | Sol 6.1 | `--provider codex --model gpt-6.1-sol --reasoning-level high --service-tier fast` |
+| Worker, ML and optimisation | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
 | QA | Opus 5.5 | `--provider claude-code --model claude-opus-5-5 --reasoning-level high` |
 | Reviewer | Fable 5.2 | `--provider claude-code --model claude-fable-5-2 --reasoning-level medium` |
 | Reviewer, second proposal | Gemini 4 Carbon | `--provider acp-antigravity --model gemini-4-carbon --reasoning-level high` |
 | Reviewer, third proposal | Astra 6.2 | `--provider codex --model gpt-6.2-astra --reasoning-level high` |
+| Reviewer, ML and optimisation | Gemini 4 Carbon | `--provider acp-antigravity --model gemini-4-carbon --reasoning-level high` |
 
-- Quota, scarcest first: Fable, Opus, Astra, Carbon, Sol, Neon. Volume goes to Neon and Sol.
-- ML and optimisation work: Neon high builds and Carbon high reviews.
+- Quota, scarcest first: Fable, Opus, Astra, Carbon, Sol, Neon. Volume goes to the workers.
 - Use no other model. Never spawn Opus or Fable to build, Fable above medium, or any model at max, unless the owner asks.
-- Spawn a model only on a machine where `bb provider models <provider> --machine <machine>` lists it; it reaches boxes through bb-box tools. If no machine lists it, tell the owner; do not substitute, except Neon for Sol.
-- Out of quota: do not switch model, except Neon for Sol; tell the owner.
+- Spawn a model only on a machine where `bb provider models <provider> --machine <machine>` lists it; it reaches boxes through bb-box tools. If no machine lists it, tell the owner; do not substitute, except a fallback the table names.
+- Out of quota: do not switch model, except to a fallback the table names; tell the owner.
 
 ## Lead
 
@@ -36,7 +37,7 @@ Do it yourself if the brief would take longer than the change, or it is under ab
 
 ## QA
 
-Spawn Opus for agentic end-to-end testing on a bb-box box of the target OS (see the `bb-box` skill).
+Spawn the QA model for agentic end-to-end testing on a bb-box box of the target OS (see the `bb-box` skill).
 
 ## Review
 
@@ -46,7 +47,7 @@ Spawn all reviewers fresh, whoever wrote the work or leads the thread. Give them
 
 ## Escalate
 
-1. Neon fails twice: the lead does it.
+1. A worker fails twice: the lead does it.
 2. Opus lead stuck on a checkable task: spawn Opus at xhigh on that task alone.
 3. Still stuck, or a review is disputed: raise Astra to xhigh on that question.
 
