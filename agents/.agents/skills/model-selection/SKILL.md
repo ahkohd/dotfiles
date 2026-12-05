@@ -1,6 +1,6 @@
 ---
 name: model-selection
-description: Choose the model, reasoning level and BB provider for a role (main session, orchestrator, worker, reviewer), and decide when to delegate, review or escalate. Use before spawning a thread or subagent, or when a worker keeps failing.
+description: Choose the model, reasoning level and BB provider for a role (main session, orchestrator, worker, reviewer), and decide when to delegate or review. Use before spawning a thread or subagent.
 ---
 
 # Select models
@@ -39,11 +39,3 @@ Spawn the QA model to use what was built the way its users do, on a bb-box box o
 The orchestrator reads every worker diff and runs its check. Add reviewers when a change touches a public API, stored data, auth, concurrency or a migration, is over about 300 lines, or is disputed.
 
 Spawn all reviewers fresh, whoever wrote the work or orchestrates the thread. Give them the change, not the thread's history.
-
-## Escalate
-
-1. A worker fails twice: the orchestrator does it.
-2. Orchestrator stuck on a checkable task: spawn Opus at xhigh on that task alone.
-3. Still stuck, or a review is disputed: raise Astra to xhigh on that question.
-
-Report any escalation and why.
