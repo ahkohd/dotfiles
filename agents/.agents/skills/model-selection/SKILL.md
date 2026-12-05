@@ -32,7 +32,7 @@ With its first worker, an orchestrator creates an hourly `bb automation` that re
 
 ## QA
 
-Spawn the QA model to use the product as a person would, clicking through the app or running the CLI, on a bb-box box of the target OS (see the `bb-box` skill).
+Spawn the QA model to use what was built the way its users do, whether through an app, a CLI or an API, on a bb-box box of the target OS (see the `bb-box` skill).
 
 ## Review
 
