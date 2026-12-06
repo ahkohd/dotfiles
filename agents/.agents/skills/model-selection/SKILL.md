@@ -21,13 +21,14 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 
 - Quota, scarcest first: Fable, Opus, Astra, Carbon, Hydrogen, Neon. Volume goes to the workers.
 - Use no other model or reasoning level. Spawn only workers to build.
+- Antigravity ignores `/swe`; brief Gemini threads to load it with `bb skill list` and `bb skill show`.
 - Worker fallback: when the well-defined worker is unavailable, the open-ended worker takes its tasks.
 - Spawn a model only on a machine where `bb provider models <provider> --machine <machine>` lists it; it reaches boxes through bb-box tools. If no machine lists it, tell the owner; do not substitute, except the worker fallback.
 - Out of quota: do not switch model, except the worker fallback; tell the owner.
 
 ## Orchestration
 
-An orchestrator does it itself if the brief would take longer than the change, or it is under about 50 lines in files it has read. Otherwise it delegates, with a check the worker can run and the design already decided; for ML and optimisation work, the worker decides the design.
+An orchestrator does it itself if the brief would take longer than the change, or it is under about 50 lines in files it has read. Otherwise it delegates, with a check the worker can run and the design already decided; for ML and optimisation work, the worker decides the design and follows the swe skill.
 
 It spawns every thread with `--parent-self --lifecycle-owner-thread "$BB_THREAD_ID"`.
 
