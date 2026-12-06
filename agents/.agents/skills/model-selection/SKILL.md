@@ -10,6 +10,7 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 | Main session | Fable 5.2 or Opus 5.5 | The owner starts it |
 | Orchestrator | Opus 5.5 | `--provider claude-code --model claude-opus-5-5 --reasoning-level high` |
 | Orchestrator | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
+| Orchestrator, ML and optimisation | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
 | Worker, open-ended | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
 | Worker, well-defined | Gemini 4 Hydrogen | `--provider acp-antigravity --model gemini-4-hydrogen --reasoning-level high` |
 | Worker, ML and optimisation | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
@@ -26,7 +27,7 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 
 ## Orchestration
 
-An orchestrator does it itself if the brief would take longer than the change, or it is under about 50 lines in files it has read. Otherwise it delegates, with a check the worker can run and the design already decided.
+An orchestrator does it itself if the brief would take longer than the change, or it is under about 50 lines in files it has read. Otherwise it delegates, with a check the worker can run and the design already decided; for ML and optimisation work, the worker decides the design.
 
 It spawns every thread with `--parent-self --lifecycle-owner-thread "$BB_THREAD_ID"`.
 
