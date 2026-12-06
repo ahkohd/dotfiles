@@ -11,7 +11,7 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 | Orchestrator | Opus 5.5 | `--provider claude-code --model claude-opus-5-5 --reasoning-level high` |
 | Orchestrator | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
 | Worker, open-ended | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
-| Worker, well-defined | Sol 6.1 | `--provider codex --model gpt-6.1-sol --reasoning-level high --service-tier fast` |
+| Worker, well-defined | Gemini 4 Hydrogen | `--provider acp-antigravity --model gemini-4-hydrogen --reasoning-level high` |
 | Worker, ML and optimisation | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
 | QA | Opus 5.5 | `--provider claude-code --model claude-opus-5-5 --reasoning-level high` |
 | Reviewer | Fable 5.2 | `--provider claude-code --model claude-fable-5-2 --reasoning-level medium` |
@@ -19,9 +19,11 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 | Reviewer | Astra 6.2 | `--provider codex --model gpt-6.2-astra --reasoning-level high` |
 | Reviewer, ML and optimisation | Gemini 4 Carbon | `--provider acp-antigravity --model gemini-4-carbon --reasoning-level high` |
 
-- Quota, scarcest first: Fable, Opus, Astra, Carbon, Sol, Neon. Volume goes to the workers.
+- Quota, scarcest first: Fable, Opus, Astra, Carbon, Neon, Hydrogen. Carbon, Neon and Hydrogen share one Gemini 5-hour window. Volume goes to the workers.
+- Codex quota is for Astra's reviews only.
 - Use no other model or reasoning level. Spawn only workers to build.
-- Worker fallback: when the well-defined worker is unavailable, the open-ended worker takes its tasks.
+- Well-defined: the brief names the files, the design and a check command that decides done.
+- Worker fallback: when the well-defined worker is unavailable, or fails a task's check twice, the open-ended worker takes the task, with what failed.
 - Spawn a model only on a machine where `bb provider models <provider> --machine <machine>` lists it; it reaches boxes through bb-box tools. If no machine lists it, tell the owner; do not substitute, except the worker fallback.
 - Out of quota: do not switch model, except the worker fallback; tell the owner.
 
