@@ -21,7 +21,7 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 
 - Quota, scarcest first: Fable, Opus, Astra, Carbon, Hydrogen, Neon. Volume goes to the workers.
 - Use no other model or reasoning level. Spawn only workers to build.
-- Antigravity ignores `/swe`; brief Gemini threads to load it with `bb skill list` and `bb skill show`.
+- Brief threads to load the `swe` skill with `bb skill list` and `bb skill show`, not `/swe`.
 - Worker fallback: when the well-defined worker is unavailable, the open-ended worker takes its tasks.
 - Spawn a model only on a machine where `bb provider models <provider> --machine <machine>` lists it; it reaches boxes through bb-box tools. If no machine lists it, tell the owner; do not substitute, except the worker fallback.
 - Out of quota: do not switch model, except the worker fallback; tell the owner.
