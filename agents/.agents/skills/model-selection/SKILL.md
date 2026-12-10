@@ -28,11 +28,11 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 
 ## Orchestration
 
-An orchestrator does it itself if the brief would take longer than the change, or it is under about 50 lines in files it has read. Otherwise it delegates, with a check the worker can run and the design already decided. Such a task is well-defined: give it to the well-defined worker.[^study] For ML and optimisation work, the worker decides the design and follows the swe skill.
+An orchestrator does it itself if the brief would take longer than the change, or it is under about 50 lines in files it has read. Otherwise it delegates, with a check the worker can run and the design already decided. Such a task is well-defined: give it to the well-defined worker.[^study] ML and optimisation work goes to the ML worker; it decides the design and follows the swe skill.
 
-It spawns every thread with `--parent-self --lifecycle-owner-thread "$BB_THREAD_ID"`.
+It spawns every thread with `--parent-self --parent-notifications stuck --lifecycle-owner-thread "$BB_THREAD_ID"`, and briefs it to send its result with one `bb thread tell` when done.[^relay]
 
-With its first worker, an orchestrator creates an hourly `bb automation` that re-prompts its own thread (`--target-thread`) to check each worker: unstick a stuck one, archive one whose work is done. A worker waiting for quota stays. Delete the automation when the workstream ends.
+With its first worker, an orchestrator creates a `bb automation`, every 2 hours, that re-prompts its own thread (`--target-thread`) to check each worker: unstick a stuck one, archive one whose work is done. A worker waiting for quota stays. Delete the automation when the workstream ends.
 
 ## QA
 
@@ -45,3 +45,4 @@ Review every change with two different fresh reviewers, picked at random from th
 Brief reviewers, and act on their findings, by `REVIEW.md` in this skill. Load it with `bb skill show "$(bb skill list --json | jq -r '.skills[] | select(.name=="model-selection").id')" --path REVIEW.md`, and tell each reviewer to load it too.
 
 [^study]: Token spend study, 1 to 10 Dec 2026. A blind rater judged 19 of 29 Neon worker briefs well-defined. Giving those to Hydrogen would have saved about $1,500 to $2,500.
+[^relay]: Token spend study, 1 to 10 Dec 2026. 76% of orchestrator and main-session spend was not started by the owner: messages from parents and children, and automation and completion notices.

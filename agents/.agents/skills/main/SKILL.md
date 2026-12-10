@@ -21,7 +21,7 @@ Start one orchestrator per workstream, with an Orchestrator row of the `model-se
 
 Follow orchestrators with `bb thread` commands. Answer a question yourself when the owner has already decided it. Bring everything else to the owner, so no orchestrator waits on something you could have answered. When a workstream is done, archive its orchestrator and delete any automation it left.
 
-While a workstream runs, keep an hourly `bb automation` that re-prompts you (`--target-thread`) to check every thread under you. Nudge a blocked one; if it is still blocked 30 minutes later, tell the owner. A thread out of quota with no retry queued (`bb provider-retry status`): nudge it after its reset. Delete the automation when no workstream runs.
+While a workstream runs, keep a `bb automation`, every 2 hours, that re-prompts you (`--target-thread`) to check every thread under you. Nudge a blocked one; if it is still blocked 30 minutes later, tell the owner. A thread out of quota with no retry queued (`bb provider-retry status`): nudge it after its reset. Delete the automation when no workstream runs.
 
 ## Report
 
