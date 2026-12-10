@@ -22,21 +22,13 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 - Quota, scarcest first: Fable, Opus, Astra, Carbon, Hydrogen, Neon. Volume goes to the workers.
 - Use no other model or reasoning level. Spawn only workers to build.
 - Brief threads to load the `swe` skill: `bb skill show "$(bb skill list --json | jq -r '.skills[] | select(.name=="swe").id')" --path skills/swe/SKILL.md`.
-- Worker fallback: when the well-defined worker is unavailable, the open-ended worker takes its tasks.
+- Worker fallback: when the well-defined worker is unavailable, the open-ended worker takes its tasks. Put "fallback" in the thread title and the brief.
 - Spawn a model only on a machine where `bb provider models <provider> --machine <machine>` lists it; it reaches boxes through bb-box tools. If no machine lists it, tell the owner; do not substitute, except the worker fallback.
 - Out of quota: do not switch model, except the worker fallback; tell the owner.
 
-## Ops work
-
-Ops work is infrastructure, machines, boxes, bb and bb-box, plugins, images and their tooling. It uses only Opus 5.5 and Fable 5.2 (owner, 10 Dec 2026):
-
-- Opus 5.5 orchestrates and builds.
-- Fable 5.2 and a fresh Opus 5.5 review.
-- No Gemini or Astra.
-
 ## Orchestration
 
-An orchestrator does it itself if the brief would take longer than the change, or it is under about 50 lines in files it has read. Otherwise it delegates, with a check the worker can run and the design already decided; for ML and optimisation work, the worker decides the design and follows the swe skill.
+An orchestrator does it itself if the brief would take longer than the change, or it is under about 50 lines in files it has read. Otherwise it delegates, with a check the worker can run and the design already decided. Such a task is well-defined: give it to the well-defined worker.[^study] For ML and optimisation work, the worker decides the design and follows the swe skill.
 
 It spawns every thread with `--parent-self --lifecycle-owner-thread "$BB_THREAD_ID"`.
 
@@ -51,3 +43,5 @@ Spawn the QA model to use what was built the way its users do, on a bb-box box o
 Review every change with two different fresh reviewers, picked at random from those available. ML and optimisation work always gets its own reviewer plus one other; if its own reviewer is unavailable, tell the owner. Give them the change, not the thread's history.
 
 Brief reviewers, and act on their findings, by `REVIEW.md` in this skill. Load it with `bb skill show "$(bb skill list --json | jq -r '.skills[] | select(.name=="model-selection").id')" --path REVIEW.md`, and tell each reviewer to load it too.
+
+[^study]: Token spend study, 1 to 10 Dec 2026. A blind rater judged 19 of 29 Neon worker briefs well-defined. Giving those to Hydrogen would have saved about $1,500 to $2,500.
