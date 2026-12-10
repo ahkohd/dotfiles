@@ -29,9 +29,9 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 
 ## Orchestration
 
-An orchestrator does it itself if the brief would take longer than the change, or it is under about 50 lines in files it has read. Otherwise it delegates. If a short brief can settle the design and a check the worker can run, the task goes to the well-defined worker.[^study] If not, it goes to the open-ended worker, which settles the design, splits the build into well-defined tasks for well-defined workers, and hands back one change for review. The ML and optimisation worker decides the design of its work.
+An orchestrator makes a change itself if it is under about 50 lines in files it has read, or quicker than a brief. Otherwise, a task whose design and a check the worker can run fit in a short brief goes to the well-defined worker;[^study] any other goes to the open-ended worker, which designs it, splits the build among well-defined workers and hands back one change for review. The ML and optimisation worker designs its own work.
 
-When it spawns its first thread, an orchestrator, or an open-ended worker that splits the build, creates a `bb automation`, every 2 hours, that re-prompts its own thread (`--target-thread`) to check each thread it spawned: unstick a stuck one, archive one whose work is done. A thread waiting for quota stays. Delete the automation when the work ends.
+An orchestrator, or an open-ended worker that splits the build, keeps a `bb automation` from its first spawn that re-prompts it (`--target-thread`) every 2 hours to check the threads it spawned: unstick stuck ones, archive finished ones, leave those waiting for quota. It deletes the automation when the work ends.
 
 ## QA
 
