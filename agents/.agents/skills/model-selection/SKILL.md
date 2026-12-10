@@ -42,7 +42,7 @@ Spawn the QA model to use what was built the way its users do, on a bb-box box o
 
 Review every change with two different fresh reviewers, picked at random from those available. ML and optimisation work always gets its own reviewer plus one other; if its own reviewer is unavailable, tell the owner. Give them the change, not the thread's history.
 
-Brief reviewers, and act on their findings, by `REVIEW.md` in this skill. Load it with `bb skill show "$(bb skill list --json | jq -r '.skills[] | select(.name=="model-selection").id')" --path REVIEW.md`, and tell each reviewer to load it too.
+Reviewers, and whoever acts on their findings, load `REVIEW.md`: `bb skill show "$(bb skill list --json | jq -r '.skills[] | select(.name=="model-selection").id')" --path REVIEW.md`.
 
 [^study]: Token spend study, 1 to 10 Dec 2026. A blind rater judged 19 of 29 Neon worker briefs well-defined. Giving those to Hydrogen would have saved about $1,500 to $2,500.
 [^relay]: Token spend study, 1 to 10 Dec 2026. 76% of orchestrator and main-session spend was not started by the owner: messages from parents and children, and automation and completion notices.
