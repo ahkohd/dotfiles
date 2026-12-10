@@ -10,9 +10,9 @@ You are the main session: the owner talks to you. You start orchestrators, relay
 
 ## Start orchestrators
 
-Start one orchestrator per workstream, with an Orchestrator row of the `model-selection` skill and `--parent-self --parent-notifications stuck --lifecycle-owner-thread "$BB_THREAD_ID" --permission-mode full`. Brief it with:
+Start one orchestrator per workstream, with an Orchestrator row and the spawn flags of the `model-selection` skill, plus `--permission-mode full`. Brief it with:
 
-- to load the `swe` skill, when the work involves code
+- to load the `model-selection` and `swe` skills
 - the goal, and the check that shows it is done
 - decisions the owner has already made
 - that it sends you its results and questions with `bb thread tell`, never a blocking question tool, and carries on with what it can meanwhile
@@ -21,7 +21,7 @@ Start one orchestrator per workstream, with an Orchestrator row of the `model-se
 
 Follow orchestrators with `bb thread` commands. Answer a question yourself when the owner has already decided it. Bring everything else to the owner, so no orchestrator waits on something you could have answered. When a workstream is done, archive its orchestrator and delete any automation it left.
 
-While a workstream runs, keep a `bb automation`, every 2 hours, that re-prompts you (`--target-thread`) to check every thread under you. Nudge a blocked one; if it is still blocked 30 minutes later, tell the owner. A thread out of quota with no retry queued (`bb provider-retry status`): nudge it after its reset. Delete the automation when no workstream runs.
+While a workstream runs, keep a `bb automation` that re-prompts you (`--target-thread`) every 2 hours to check every thread under you. Nudge a blocked one, and tell the owner if it is still blocked 30 minutes later. Nudge one out of quota with no retry queued (`bb provider-retry status`) after its reset. Delete the automation when no workstream runs.
 
 ## Report
 
