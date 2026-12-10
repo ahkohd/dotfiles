@@ -22,15 +22,14 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 - Quota, scarcest first: Fable, Opus, Astra, Carbon, Hydrogen, Neon. Volume goes to the workers.
 - Use no other model or reasoning level. Spawn only workers to build.
 - Brief threads to load the `swe` skill: `bb skill show "$(bb skill list --json | jq -r '.skills[] | select(.name=="swe").id')" --path skills/swe/SKILL.md`.
+- Spawn every thread with `--parent-self --parent-notifications stuck --lifecycle-owner-thread "$BB_THREAD_ID"`, and brief it to send its result with one `bb thread tell` when done.[^relay]
 - Worker fallback: when the well-defined worker is unavailable, the open-ended worker takes its tasks. Put "fallback" in the thread title and the brief.
-- Spawn a model only on a machine where `bb provider models <provider> --machine <machine>` lists it; it reaches boxes through bb-box tools. If no machine lists it, tell the owner; do not substitute, except the worker fallback.
-- Out of quota: do not switch model, except the worker fallback; tell the owner.
+- Spawn a model only on a machine where `bb provider models <provider> --machine <machine>` lists it; it reaches boxes through bb-box tools.
+- If no machine lists a model, or it is out of quota, tell the owner; do not substitute, except the worker fallback.
 
 ## Orchestration
 
-An orchestrator does it itself if the brief would take longer than the change, or it is under about 50 lines in files it has read. Otherwise it delegates, with a check the worker can run and the design already decided. Such a task is well-defined: give it to the well-defined worker.[^study] ML and optimisation work goes to the ML worker; it decides the design and follows the swe skill.
-
-It spawns every thread with `--parent-self --parent-notifications stuck --lifecycle-owner-thread "$BB_THREAD_ID"`, and briefs it to send its result with one `bb thread tell` when done.[^relay]
+An orchestrator does it itself if the brief would take longer than the change, or it is under about 50 lines in files it has read. Otherwise it decides the design, writes a check the worker can run, and gives the task to the well-defined worker.[^study] The ML worker takes ML and optimisation work, decides its design and follows the swe skill.
 
 With its first worker, an orchestrator creates a `bb automation`, every 2 hours, that re-prompts its own thread (`--target-thread`) to check each worker: unstick a stuck one, archive one whose work is done. A worker waiting for quota stays. Delete the automation when the workstream ends.
 
