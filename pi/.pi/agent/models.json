@@ -12,7 +12,7 @@
           "input": [
             "text"
           ],
-          "contextWindow": 272000,
+          "contextWindow": 512000,
           "maxTokens": 32768,
           "cost": {
             "input": 0,
