@@ -132,7 +132,7 @@ err_file="$tmp_dir/bb.err"
 
 run_bb() {
   local out rc
-  if out=$("$BB_BIN" "$@" 2>"$err_file"); then
+  if out=$("$BB_BIN" "$@" 2>"$err_file" </dev/null); then
     printf '%s' "$out"
     return 0
   else
@@ -225,6 +225,7 @@ idle_ms=$(jq -n --argjson m "$idle_minutes" '($m * 60000) | floor')
 
 checked_count=0
 compacted_count=0
+would_count=0
 skipped_count=0
 failed_count=0
 
@@ -299,6 +300,11 @@ while IFS= read -r entry_b64; do
         (($t.createdAt // 0) | tostring)
       )
   ')
+  if [[ ${#show_fields[@]} -lt 7 ]]; then
+    print_row "$tid" "$provider" "-" "skipped" "unreadable thread details" "$list_title"
+    skipped_count=$(( skipped_count + 1 ))
+    continue
+  fi
   show_provider="${show_fields[0]}"
   show_title="${show_fields[1]}"
   is_main="${show_fields[2]}"
@@ -355,7 +361,26 @@ while IFS= read -r entry_b64; do
     continue
   fi
 
-  # 6. Last activity within IDLE_MINUTES
+  # 6. Context measurement, before the slower activity search
+  used_tokens="null"
+  if ctx_json=$(run_bb thread context "$tid" --json); then
+    used_tokens=$(printf '%s' "$ctx_json" | jq -r '.usage.usedTokens // "null"')
+  fi
+
+  if [[ "$used_tokens" == "null" || ! "$used_tokens" =~ ^[0-9]+$ ]]; then
+    print_row "$tid" "$provider" "-" "skipped" "no context measurement" "$title"
+    skipped_count=$(( skipped_count + 1 ))
+    continue
+  fi
+
+  used_k=$(( used_tokens / 1000 ))
+  if [[ "$used_tokens" -lt "$min_tokens" ]]; then
+    print_row "$tid" "$provider" "$used_tokens" "skipped" "context ${used_k}k < ${min_k}k" "$title"
+    skipped_count=$(( skipped_count + 1 ))
+    continue
+  fi
+
+  # 7. Last activity within IDLE_MINUTES
   now_ms=$(date +%s%3N)
   if last_ts=$(last_event_ts "$tid"); then
     if [[ -z "$last_ts" || ! "$last_ts" =~ ^[0-9]+$ ]]; then
@@ -377,35 +402,18 @@ while IFS= read -r entry_b64; do
     continue
   fi
 
-  # 7. Context measurement
-  used_tokens="null"
-  if ctx_json=$(run_bb thread context "$tid" --json); then
-    used_tokens=$(printf '%s' "$ctx_json" | jq -r '.usage.usedTokens // "null"')
-  fi
-
-  if [[ "$used_tokens" == "null" || ! "$used_tokens" =~ ^[0-9]+$ ]]; then
-    print_row "$tid" "$provider" "-" "skipped" "no context measurement" "$title"
-    skipped_count=$(( skipped_count + 1 ))
-    continue
-  fi
-
-  used_k=$(( used_tokens / 1000 ))
-  if [[ "$used_tokens" -lt "$min_tokens" ]]; then
-    print_row "$tid" "$provider" "$used_tokens" "skipped" "context ${used_k}k < ${min_k}k" "$title"
-    skipped_count=$(( skipped_count + 1 ))
-    continue
-  fi
-
   # 8. Compact (or dry-run)
   if [[ "$dry_run" -eq 1 ]]; then
     print_row "$tid" "$provider" "$used_tokens" "would compact" "would compact ${used_k}k" "$title"
-    compacted_count=$(( compacted_count + 1 ))
+    would_count=$(( would_count + 1 ))
     continue
   fi
 
   compact_rc=0
   compact_out=""
-  if ! compact_out=$("$BB_BIN" thread compact "$tid" --json 2>"$err_file"); then
+  if compact_out=$("$BB_BIN" thread compact "$tid" --json 2>"$err_file" </dev/null); then
+    :
+  else
     compact_rc=$?
   fi
 
@@ -432,8 +440,13 @@ while IFS= read -r entry_b64; do
   fi
 done < <(printf '%s' "$mains_json" | jq -r '.[] | @base64')
 
-printf 'checked %s, compacted %s, skipped %s, failed %s\n' \
-  "$checked_count" "$compacted_count" "$skipped_count" "$failed_count"
+if [[ "$dry_run" -eq 1 ]]; then
+  printf 'checked %s, would compact %s, skipped %s, failed %s\n' \
+    "$checked_count" "$would_count" "$skipped_count" "$failed_count"
+else
+  printf 'checked %s, compacted %s, skipped %s, failed %s\n' \
+    "$checked_count" "$compacted_count" "$skipped_count" "$failed_count"
+fi
 
 if [[ "$failed_count" -gt 0 ]]; then
   exit 1
