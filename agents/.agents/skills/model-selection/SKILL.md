@@ -18,6 +18,7 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 | Reviewer | Fable 5.2 | `--provider claude-code --model claude-fable-5-2 --reasoning-level medium` |
 | Reviewer | Astra 6.3 | `--provider codex --model gpt-6.3-astra --reasoning-level high` |
 | Reviewer, ML and optimisation | Gemini Carbon | `--provider acp-antigravity --model gemini-4-carbon --reasoning-level high` |
+| Reviewer, ML and optimisation, second | Astra 6.3 | `--provider codex --model gpt-6.3-astra --reasoning-level high` |
 
 - Quota, scarcest first: Fable, Opus, Astra, Carbon, Helium, Neon. Volume goes to the workers.
 - Use no other model or reasoning level. Spawn only workers to build.
@@ -39,7 +40,7 @@ Spawn the QA model to use what was built the way its users do, on a bb-box box o
 
 ## Review
 
-Review every change with the `review_change` tool. Set `mlOrOptimisation` for ML and optimisation work. Pass the builder's thread so it runs the fix loop. It runs in the background and wakes you once with the result. If it reports reviewers unavailable, tell the owner.
+Review every change with the `review_change` tool. Set `mlOrOptimisation` for ML and optimisation work: its reviewers are only Gemini Carbon and Astra 6.3, never Fable. Pass the builder's thread so it runs the fix loop. It runs in the background and wakes you once with the result. If it reports reviewers unavailable, tell the owner.
 
 Whoever acts on the findings loads `REVIEW.md`: `bb skill show "$(bb skill list --json | jq -r '.skills[] | select(.name=="model-selection").id')" --path REVIEW.md`.
 
