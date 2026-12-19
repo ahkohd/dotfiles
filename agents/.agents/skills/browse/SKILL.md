@@ -9,7 +9,7 @@ The user's browser is Ardia. It runs on their Macs, signed in as them. You reach
 
 ## Where
 
-- **Default Mac:** homestead. Use mbp only when the user names it; check it first with `command -v ardia` (Ardia was not installed there on 19 Dec 2026).
+- **Default Mac:** homestead. Use mbp only when the user names it; check it first with `command -v ardia`.
 - **From any machine:** `bb terminal run --machine homestead -- zsh -lc 'ardia <command>'`. On homestead itself, run `ardia` directly.
 - Pack several steps into one call: each `bb terminal run` is a round trip.
 
@@ -17,7 +17,7 @@ The user's browser is Ardia. It runs on their Macs, signed in as them. You reach
 
 - **Default profile:** Personal. The user calls it "var's profile" (var is their account on homestead).
 - When the user names a profile, use that one for the whole task.
-- List the profiles with `ardia --json call spaces.list` (each item's `name`). On 19 Dec 2026 homestead had Personal (default) and lb.
+- List the profiles with `ardia --json call spaces.list` (each item's `name`).
 - Open pages in the profile with `--profile <name>`: `ardia browse open <url> --profile <name>` or `ardia browse tab new --profile <name> <url>`. For other commands, check their `--help` for `--profile`.
 - If the named profile does not exist, matches more than one, or the Mac is offline, stop and ask the user with buttons (the profiles you found, plus the other Mac). Do not guess.
 
