@@ -5,14 +5,14 @@
 | model | access | reasoning | tested as | result |
 |---|---|---|---|---|
 | Opus 5.5 | claude-code | medium | QA lead | chosen |
-| Gemini 4 Neon | acp-antigravity | medium | QA worker | chosen |
+| Gemini Neon | acp-antigravity | medium | QA worker | chosen |
 | d3-ultra | self-hosted | none | decision model | chosen |
 | Jev | TypeSafe API | none | decision model | fallback |
 | Kimi K3.1 Pro | Ollama Cloud | low | QA worker, decision model | ruled out |
 | Grok 4.7 | acp-cursor | high | QA worker | ruled out |
 | Clef | Ollama Cloud | none | decision model | ruled out |
 
-## QA worker: Gemini 4 Neon against Opus 5.5 (250 items)
+## QA worker: Gemini Neon against Opus 5.5 (250 items)
 
 | measure | result |
 |---|---|

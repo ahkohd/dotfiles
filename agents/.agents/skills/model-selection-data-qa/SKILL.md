@@ -8,11 +8,11 @@ description: Choose the model, reasoning level and provider for a data QA role (
 | role | model | run with |
 |---|---|---|
 | QA lead | Opus 5.5 | `--provider claude-code --model claude-opus-5-5 --reasoning-level medium` |
-| QA worker | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level medium` |
+| QA worker | Gemini Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level medium` |
 | Decision model | d3-ultra | self-hosted |
 | Decision model, fallback | Jev | TypeSafe API |
 | Reviewer of rules and laws | Fable 5.2 | `--provider claude-code --model claude-fable-5-2 --reasoning-level high` |
-| Reviewer, second opinion | Gemini 4 Carbon | `--provider acp-antigravity --model gemini-4-carbon --reasoning-level high` |
+| Reviewer, second opinion | Gemini Carbon | `--provider acp-antigravity --model gemini-4-carbon --reasoning-level high` |
 
 - The owner decides. Models propose labels, fixes and rules; only the owner rules, and only the owner says a dataset is done.
 - Volume goes to the workers and the decision model. The lead decides hard items and checks the workers. Reviewers see rules, laws and run cards, never bulk labels.
