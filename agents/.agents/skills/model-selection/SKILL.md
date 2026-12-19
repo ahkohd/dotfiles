@@ -43,5 +43,5 @@ Review every change with the `review_change` tool. Set `mlOrOptimisation` for ML
 
 Whoever acts on the findings loads `REVIEW.md`: `bb skill show "$(bb skill list --json | jq -r '.skills[] | select(.name=="model-selection").id')" --path REVIEW.md`.
 
-[^study]: Token spend study, 1 to 10 Dec 2026. A blind rater judged 19 of 29 Neon worker briefs well-defined. Giving those to Hydrogen would have saved about $1,500 to $2,500.
+[^study]: Token spend study, 1 to 10 Dec 2026. A blind rater judged 19 of 29 Neon worker briefs well-defined. Giving those to the well-defined worker (Hydrogen then) would have saved about $1,500 to $2,500.
 [^relay]: Token spend study, 1 to 10 Dec 2026. 76% of orchestrator and main-session spend was not started by the owner: messages from parents and children, and automation and completion notices.
