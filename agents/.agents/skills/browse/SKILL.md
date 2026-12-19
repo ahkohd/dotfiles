@@ -15,7 +15,7 @@ The user's browser is Ardia. It runs on their Macs, signed in as them. You reach
 
 ## Which profile
 
-- **Default profile:** Personal. The user calls it "var's profile" (var is their account on homestead).
+- **Default profile:** Personal.
 - When the user names a profile, use that one for the whole task.
 - List the profiles with `ardia --json call spaces.list` (each item's `name`).
 - Open pages in the profile with `--profile <name>`: `ardia browse open <url> --profile <name>` or `ardia browse tab new --profile <name> <url>`. For other commands, check their `--help` for `--profile`.
