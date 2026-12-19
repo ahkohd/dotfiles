@@ -12,14 +12,14 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 | Orchestrator | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
 | Orchestrator, ML and optimisation | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
 | Worker, open-ended | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
-| Worker, well-defined | Gemini 4 Hydrogen | `--provider acp-antigravity --model gemini-4-hydrogen --reasoning-level high` |
+| Worker, well-defined | Gemini Helium | `--provider acp-antigravity --model gemini-helium --reasoning-level high` |
 | Worker, ML and optimisation | Gemini 4 Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
 | QA | Opus 5.5 | `--provider claude-code --model claude-opus-5-5 --reasoning-level high` |
 | Reviewer | Fable 5.2 | `--provider claude-code --model claude-fable-5-2 --reasoning-level medium` |
 | Reviewer | Astra 6.2 | `--provider codex --model gpt-6.2-astra --reasoning-level high` |
 | Reviewer, ML and optimisation | Gemini 4 Carbon | `--provider acp-antigravity --model gemini-4-carbon --reasoning-level high` |
 
-- Quota, scarcest first: Fable, Opus, Astra, Carbon, Hydrogen, Neon. Volume goes to the workers.
+- Quota, scarcest first: Fable, Opus, Astra, Carbon, Helium, Neon. Volume goes to the workers.
 - Use no other model or reasoning level. Spawn only workers to build.
 - Brief threads to load the `swe` skill: `bb skill show "$(bb skill list --json | jq -r '.skills[] | select(.name=="swe").id')" --path skills/swe/SKILL.md`.
 - Spawn every thread with `--parent-self --parent-notifications stuck --lifecycle-owner-thread "$BB_THREAD_ID"`, and brief it to send its result with one `bb thread tell` when done.[^relay]
