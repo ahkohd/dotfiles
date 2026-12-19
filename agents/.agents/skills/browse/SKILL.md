@@ -1,6 +1,6 @@
 ---
 name: browse
-description: Browse the web for the user in their own Ardia browser on their Mac, signed in as them. Use when the user says "browse", "open", "look at" or "use Ardia" for a web page or site, names an Ardia profile ("var's profile", "lb profile"), or a task needs their logins. Use it instead of Helium, the OpenCode browser or a headless browser.
+description: Browse the web as the user in Ardia on their Mac. Use when they say browse, name an Ardia profile, or a task needs their logins.
 ---
 
 # Browse with Ardia
