@@ -40,7 +40,7 @@ Spawn the QA model to use what was built the way its users do, on a bb-box box o
 
 ## Review
 
-Review every change with the `review_change` tool. Set `mlOrOptimisation` for ML and optimisation work: its reviewers are only Gemini Carbon and Astra 6.3, never Fable. Pass the builder's thread so it runs the fix loop. It runs in the background and wakes you once with the result. If it reports reviewers unavailable, tell the owner.
+Review every change with the `review_change` tool. Set `mlOrOptimisation` for ML and optimisation work. Pass the builder's thread so it runs the fix loop. It runs in the background and wakes you once with the result. If it reports reviewers unavailable, tell the owner.
 
 Whoever acts on the findings loads `REVIEW.md`: `bb skill show "$(bb skill list --json | jq -r '.skills[] | select(.name=="model-selection").id')" --path REVIEW.md`.
 
