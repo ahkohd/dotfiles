@@ -1,9 +1,5 @@
 # Guidelines
 
-## Companion attention
-
-Use the `companion-attention` skill at `/Users/var/.codex/skills/companion-attention/SKILL.md` to send a useful completion notification or request a decision on the companion display. The `companion` CLI is installed locally. Give requests a unique agent/session owner, clear obsolete requests, and only treat an explicit matching response as a decision. Do not notify repeatedly about unchanged progress.
-
 ## Tool Use
 
 - **Use `gh` CLI** for GitHub operations: viewing PRs, fetching diffs, checking issues, browsing repo contents, API calls.
