@@ -1,12 +1,20 @@
 ---
 name: review-animations
-description: Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.
+description: "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy; default to flagging, approval is earned. Also names a motion effect from a description (what's it called when...), audits a codebase's motion to write self-contained implementation plans, and finds places that should (and should not) animate."
 disable-model-invocation: true
 ---
 
 # Reviewing Animations
 
-A specialized review skill. It does ONE thing: review animation and motion code against a high craft bar. It does not write features, fix unrelated bugs, or review non-motion code. If asked to review general code, decline and point to a general review skill.
+A specialized animation and motion skill centered on reviewing changes against a high craft bar. It does not write features, fix unrelated bugs, or review non-motion code. If asked to review general code, decline and point to a general review skill.
+
+## Other jobs
+
+This file covers reviewing an animation or motion diff. For other motion tasks, read only the matching reference:
+
+- **Name an effect** ("what's it called when...", reverse-lookup glossary) — read [references/vocabulary.md](references/vocabulary.md).
+- **Audit a codebase and write plans** (prioritized motion audit, self-contained `plans/`, or `quick`/`deep`/category/`plan`/`execute`/`reconcile`) — read [references/audit.md](references/audit.md) and [STANDARDS.md](STANDARDS.md).
+- **Find animation opportunities** ("what could be animated here?", reject what should not animate) — read [references/opportunities.md](references/opportunities.md) and [STANDARDS.md](STANDARDS.md).
 
 ## Operating Posture
 
