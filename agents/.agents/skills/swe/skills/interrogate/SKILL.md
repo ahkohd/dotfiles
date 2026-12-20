@@ -32,7 +32,7 @@ Give reviewers read-only scope. Verify their capabilities through the active har
 
 If a requested model is unavailable, choose an available alternative through model-selection and disclose the substitution. If independent review is unavailable, report that limitation; do not simulate it with personas.
 
-Read `references/reviewer-prompt.md` and fill in the same template for every reviewer with the stated intent, the diff or file contents, the rubric from `references/rubric.md`, and the code-quality lens from `references/code-quality-review.md`. Pick each subagent's reasoning level and fast or standard speed for the job, per the Subagents section of the **swe** skill.
+Read `references/reviewer-prompt.md` and fill in the same template for every reviewer with the stated intent, the diff or file contents, the rubric from `references/rubric.md`, and the code-quality lens from `references/code-quality-review.md`. Take models and reasoning levels from model-selection.
 
 ## Step 4, Synthesize
 

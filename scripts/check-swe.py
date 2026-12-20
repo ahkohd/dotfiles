@@ -78,9 +78,20 @@ check(not (SWE / 'skills/swe/scripts/bun.lock').exists(), 'non-Node runtime lock
 catalog = (SWE / 'skills/swe-help/references/catalog.md').read_text()
 for path in (SWE / 'skills').glob('*/SKILL.md'):
     check(f'../../{path.parent.name}/SKILL.md' in catalog, f'undiscoverable helper: {path.parent.name}')
+swe_skill = (SWE / 'skills/swe/SKILL.md').read_text()
+for path in (SWE / 'skills/swe/playbooks').glob('*.md'):
+    check(f'../../swe/playbooks/{path.name}' in catalog, f'undiscoverable playbook: {path.name}')
+    check(f'playbooks/{path.name}' in swe_skill, f'unlisted playbook: {path.name}')
+for path in SWE.rglob('*.md'):
+    if included(path) and path.name != 'PROVENANCE.md':
+        removed_sections = r'Subagents section|Writing the reply|\bNon-negotiables\b(?! for blinding)'
+        check(not re.search(removed_sections, path.read_text()), f'{path}: stale removed-section reference')
 
 contracts = {
-    'skills/swe/SKILL.md': ['Fresh subagents by default', 'throughput checkpoint', 'No is an acceptable answer', 'copied in verbatim', 'references/runtime.md', '.agents/playbooks/', 'check-playbooks.mjs', 'cannot override', '../council/SKILL.md', 'does not start delegates'],
+    'skills/swe/SKILL.md': ['Local policy comes first', 'they win', 'model-selection', 'references/runtime.md', 'Always pause', 'no AI attribution', 'read-only Investigation', '../council/SKILL.md', 'does not start delegates', '.agents/playbooks/', 'check-playbooks.mjs', 'cannot override'],
+    'skills/swe/playbooks/trace-forensics.md': ['model-selection'],
+    'skills/swe/playbooks/runtime-forensics.md': ['model-selection'],
+    'skills/figure-it-out/SKILL.md': ['model-selection'],
     'skills/swe/playbooks/orchestrate.md': ['TIMEBOX', 'STANDING', '#### Queue and drain', '#### Stack safety', '**Pilot.**', 'Two retries', 'zombie', 'ledger.tsv', 'frontier.json'],
     'skills/swe/playbooks/babysit.md': ['threads-only', 'One babysitter per stack', 'Never mutate stack topology', 'Classify CI before any retrigger', 'One retry only', 'merge frontier'],
     'skills/swe/playbooks/multi-phase-plan.md': ['check-plan.mjs', 'Ten lanes', 'Regression lane against trunk', 'Review gate.', 'screenshots and a video', 'scheduled audit wake', 'installed skill files'],

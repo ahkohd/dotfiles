@@ -22,7 +22,7 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 
 - Quota, scarcest first: Fable, Opus, Astra, Carbon, Helium, Neon. Volume goes to the workers.
 - Use no other model or reasoning level. Spawn only workers to build.
-- Brief threads to load the `swe` skill: `bb skill show "$(bb skill list --json | jq -r '.skills[] | select(.name=="swe").id')" --path skills/swe/SKILL.md`.
+- Brief builders and orchestrators to load the `swe` skill; reviewers load `REVIEW.md` and QA loads neither: `bb skill show "$(bb skill list --json | jq -r '.skills[] | select(.name=="swe").id')" --path skills/swe/SKILL.md`.
 - Spawn every thread with `--parent-self --parent-notifications stuck --lifecycle-owner-thread "$BB_THREAD_ID"`, and brief it to send its result with one `bb thread tell` when done.[^relay]
 - Worker fallback: when the well-defined worker is unavailable, the open-ended worker takes its tasks. Put "fallback" in the thread title and the brief.
 - Spawn a model only on a machine where `bb provider models <provider> --machine <machine>` lists it; it reaches boxes through bb-box tools.

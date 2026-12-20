@@ -18,9 +18,10 @@ applies to every helper, guide and playbook in the bundle.
 - Use the active harness's documented delegation and environment mechanisms,
   consistent with local policy. Inspect its help or skill rather than guessing
   tool names, parameters, model IDs, cloud placement or permission effects.
-- Give each delegate a complete brief, this workflow's absolute path and an
-  instruction to read it. Include dependencies and standing orders. Separate
-  writers by workspace or output path and confirm the intended base revision.
+- Give each delegate a complete brief, including dependencies and standing
+  orders. Which roles receive this workflow's absolute path and an instruction
+  to read it follows model-selection. Separate writers by workspace or output
+  path and confirm the intended base revision.
 - Independent review requires another agent, preferably a different model.
   Sequential personas in one conversation are self-review. Disclose unavailable
   independence rather than silently simulating it.

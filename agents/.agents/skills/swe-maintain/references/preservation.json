@@ -8,7 +8,8 @@
   "files": {
     "skills/figure-it-out/SKILL.md": {
       "upstream": "skills/figure-it-out/SKILL.md",
-      "unchanged_sha256": "8c3aeb8dfef5c65d7d9e8bdb4e3edd3997d1ac08a960c1a354386a52f80a0aa9"
+      "baseline_sha256": "8c3aeb8dfef5c65d7d9e8bdb4e3edd3997d1ac08a960c1a354386a52f80a0aa9",
+      "adaptation": "Approved review fix: take models and reasoning levels from model-selection"
     },
     "skills/bro/SKILL.md": {
       "upstream": "skills/bro/SKILL.md",
@@ -360,7 +361,8 @@
     },
     "skills/swe/playbooks/trace-forensics.md": {
       "upstream": "skills/swe/playbooks/trace-forensics.md",
-      "unchanged_sha256": "ef0bbf79856a4ae1a8993d54c1a1da159cb97623941b652c0069cf75a017e0f5"
+      "baseline_sha256": "ef0bbf79856a4ae1a8993d54c1a1da159cb97623941b652c0069cf75a017e0f5",
+      "adaptation": "Approved leaner swe edit: take models and reasoning levels from model-selection"
     },
     "skills/swe/playbooks/multi-phase-plan.md": {
       "upstream": "skills/swe/playbooks/multi-phase-plan.md"
@@ -423,7 +425,8 @@
     },
     "skills/swe/playbooks/runtime-forensics.md": {
       "upstream": "skills/swe/playbooks/runtime-forensics.md",
-      "unchanged_sha256": "3463372b578c28f27c236f2627f09b5c5b1e85e86db7399fb984f3892fb450f5"
+      "baseline_sha256": "3463372b578c28f27c236f2627f09b5c5b1e85e86db7399fb984f3892fb450f5",
+      "adaptation": "Approved leaner swe edit: take models and reasoning levels from model-selection"
     },
     "skills/swe/playbooks/refactoring.md": {
       "upstream": "skills/swe/playbooks/refactoring.md"

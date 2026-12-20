@@ -34,7 +34,7 @@ Check the state that changes the answer:
 
 See [setup](../../docs/guide/01-setup.md) and
 [prompting](references/prompting.md). Start each task with its goal and a checkable
-finish condition. SWE selects a playbook and records its steps and any skips.
+finish condition. SWE selects a playbook and follows its steps.
 
 ## Complete helper index
 
@@ -53,7 +53,7 @@ Important distinctions:
 - blast-radius investigates effects outside the diff.
 - recall reconstructs recent project context; ketchup summarizes this chat;
   session-pickup resumes one specific trail.
-- figure-it-out designs one bespoke run; autonomous-run drives one predicate;
+- figure-it-out designs a bespoke run for large or cross-cutting work with no matching playbook; autonomous-run drives one predicate;
   orchestrate coordinates a program outliving a single agent.
 - tdd adds failing-test-first discipline; benchmark-checklist validates numbers.
 - statechart reads formal verification results; the formal verification helpers
@@ -66,7 +66,7 @@ Important distinctions:
 
 ## Playbooks and principles
 
-See the complete playbook list in [SWE](../swe/SKILL.md). A status question uses
+See the complete playbook list in [the catalog](references/catalog.md) and [SWE](../swe/SKILL.md). A status question uses
 babysit check mode; driving readiness, answering comments and shipping are
 separate requests. Planning produces a plan, not permission to execute it.
 Principles are read in full when applied, not merely cited by title.

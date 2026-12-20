@@ -52,7 +52,7 @@ with tempfile.TemporaryDirectory(prefix='swe-preservation-') as temporary:
         ('skills/swe/scripts/watch-pr/integrity.test.ts', None, 'missing safety artifact'),
         ('skills/swe/playbooks/shipping.md', lambda text: text.replace('--match-head-commit', '--unguarded'), 'lost behavioral contract'),
         ('skills/swe/playbooks/pause-safely.md', lambda text: text.replace('Commit only when authorized', 'Commit always'), 'lost behavioral contract'),
-        ('skills/swe/SKILL.md', lambda text: text.replace('cannot override', 'may override'), 'lost behavioral contract'),
+        ('skills/swe/SKILL.md', lambda text: text.replace('Local policy comes first', 'Local policy comes last'), 'lost behavioral contract'),
     ])
     tests.append(('skills/council/SKILL.md', None, 'missing safety artifact'))
     tests.append(('skills/swe-help/references/catalog.md',
@@ -84,7 +84,34 @@ with tempfile.TemporaryDirectory(prefix='swe-preservation-') as temporary:
                   lambda text: text.replace('Do NOT auto-apply changes.', 'Apply changes.'),
                   'lost behavioral contract'))
     tests.append(('skills/swe/SKILL.md',
-                  lambda text: text.replace('does not start delegates', 'starts delegates'),
+                  lambda text: text.replace('no AI attribution', 'AI attribution allowed'),
+                  'lost behavioral contract'))
+    tests.append(('skills/swe/SKILL.md',
+                  lambda text: text.replace('check-playbooks.mjs', 'skip-playbooks.mjs'),
+                  'lost behavioral contract'))
+    tests.append(('skills/swe/SKILL.md',
+                  lambda text: text.replace('read-only Investigation', 'optional Investigation'),
+                  'lost behavioral contract'))
+    tests.append(('skills/swe/SKILL.md',
+                  lambda text: text.replace('playbooks/babysit.md', 'playbooks/pr.md'),
+                  'unlisted playbook'))
+    tests.append(('skills/swe-help/references/catalog.md',
+                  lambda text: text.replace('../../swe/playbooks/autonomous-run.md', '../../swe/playbooks/missing.md'),
+                  'undiscoverable playbook'))
+    tests.append(('skills/recall/SKILL.md',
+                  lambda text: text + '\nPer the Subagents section of the **swe** skill.\n',
+                  'stale removed-section reference'))
+    tests.append(('skills/swe/playbooks/bug-fix.md',
+                  lambda text: text + '\nPer Non-negotiables.\n',
+                  'stale removed-section reference'))
+    tests.append(('skills/swe/playbooks/bug-fix.md',
+                  lambda text: text + '\nSee Writing the reply.\n',
+                  'stale removed-section reference'))
+    tests.append(('skills/swe/SKILL.md',
+                  lambda text: text.replace('they win', 'SWE wins'),
+                  'lost behavioral contract'))
+    tests.append(('skills/swe/playbooks/trace-forensics.md',
+                  lambda text: text.replace('Take models and reasoning levels from model-selection.', 'Pick any available model.'),
                   'lost behavioral contract'))
     for tool in ('Playwriter', 'Mean', 'bb-box', 'pilotty'):
         tests.append(('skills/swe/references/runtime.md',

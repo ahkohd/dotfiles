@@ -59,3 +59,29 @@ Read a helper by path. Do not assume it has an installed slash command.
 - [typescript-best-practices](../../typescript-best-practices/SKILL.md): TypeScript best practices. Use when reading or editing any .ts or .tsx file.
 - [unslop](../../unslop/SKILL.md): Cut AI tells from any writing.
 - [why](../../why/SKILL.md): Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Discovers available MCPs and queries each evidence category (source control, issue tracker, long-form docs, real-time chat, infrastructure observability, error tracking, product analytics warehouse) in parallel, then returns a cited read on decisions and tradeoffs. Use how for runtime behavior.
+
+## Playbooks
+
+- [authoring-a-skill](../../swe/playbooks/authoring-a-skill.md): Write or edit a `SKILL.md`.
+- [autonomous-run](../../swe/playbooks/autonomous-run.md): Drive one task to a testable exit predicate without stopping ("run until done", "continue until X").
+- [autopilot-full](../../swe/playbooks/autopilot-full.md): Run a queue of independent PRs through build, verification and merge ("autopilot this queue").
+- [autopilot-stack](../../swe/playbooks/autopilot-stack.md): Deliver a queue of changes as one reviewed base-branch stack the operator lands ("stack them, don't ship").
+- [babysit](../../swe/playbooks/babysit.md): Check or drive a PR or stack ("check on PR X", "get it green", conflicts, review threads, CI).
+- [bug-fix](../../swe/playbooks/bug-fix.md): Reproduce, root-cause and fix a defect with runtime evidence.
+- [eval](../../swe/playbooks/eval.md): Test how a skill or prompt change affects agent behaviour.
+- [feature](../../swe/playbooks/feature.md): Build new or changed behaviour from a named data shape.
+- [hillclimb](../../swe/playbooks/hillclimb.md): Sustained improvement of one metric with a decision log.
+- [investigation](../../swe/playbooks/investigation.md): Answer a read-only question with cited evidence.
+- [multi-phase-plan](../../swe/playbooks/multi-phase-plan.md): Plan work that spans phases or stacked PRs.
+- [opening-a-pr](../../swe/playbooks/opening-a-pr.md): Open a PR at the end of another playbook when publication is authorised.
+- [orchestrate](../../swe/playbooks/orchestrate.md): Run a standing project-scale program under one coordinator chat.
+- [pause-safely](../../swe/playbooks/pause-safely.md): Suspend in-flight work cleanly so it can be resumed.
+- [perf-issue](../../swe/playbooks/perf-issue.md): Trace and improve a measured slowness against a baseline.
+- [prototype](../../swe/playbooks/prototype.md): Build a throwaway sketch to settle a design or empirical fork.
+- [refactoring](../../swe/playbooks/refactoring.md): Make a behaviour-preserving change to structure.
+- [runtime-forensics](../../swe/playbooks/runtime-forensics.md): Diagnose a live runtime symptom from instrumentation.
+- [session-pickup](../../swe/playbooks/session-pickup.md): Take over a prior agent's in-flight work.
+- [shipping](../../swe/playbooks/shipping.md): Verify a green stack independently and land the contiguous verified run bottom-up.
+- [trace-forensics](../../swe/playbooks/trace-forensics.md): Diagnose a captured profiling artifact after the fact.
+- [visual-parity](../../swe/playbooks/visual-parity.md): Achieve pixel-exact UI equivalence between two implementations or styling systems.
+- [worktree-cleanup](../../swe/playbooks/worktree-cleanup.md): Prune merged or abandoned git worktrees and stale simulators.
