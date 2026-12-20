@@ -115,9 +115,9 @@ mkdir -p /tmp/workers-types-latest && \
 
 This skill covers Workers-specific best practices and code review. For related topics:
 
-- **Durable Objects**: load the `durable-objects` skill
+- **Durable Objects**: the `cloudflare` skill, `references/durable-objects/`
 - **Workflows**: see [Rules of Workflows](https://developers.cloudflare.com/workflows/build/rules-of-workflows/)
-- **Wrangler CLI commands**: load the `wrangler` skill
+- **Wrangler CLI commands**: the `cloudflare` skill, `references/wrangler/`
 
 ## Principles
 
