@@ -7,7 +7,7 @@ description: Choose the model, reasoning level and provider for a data QA role (
 
 | role | model | run with |
 |---|---|---|
-| QA lead | Opus 5.5 | `--provider claude-code --model claude-opus-5-5 --reasoning-level medium` |
+| QA lead | Opus 5.6 | `--provider claude-code --model claude-opus-5-6 --reasoning-level medium` |
 | QA worker | Gemini Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level medium` |
 | Decision model | d3-ultra | self-hosted |
 | Decision model, fallback | Jev | TypeSafe API |
