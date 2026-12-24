@@ -8,19 +8,20 @@ description: Choose the model, reasoning level and BB provider for a role (main 
 | role | model | spawn with |
 |---|---|---|
 | Main session | Fable 5.2 or Opus 5.6 | The owner starts it |
-| Orchestrator | Opus 5.6 | `--provider claude-code --model claude-opus-5-6 --reasoning-level high` |
+| Orchestrator | Opus 5.6 | `--provider claude-code --model claude-opus-5-6 --reasoning-level medium` |
 | Orchestrator | Gemini Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
 | Orchestrator, ML and optimisation | Gemini Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
 | Worker, open-ended | Gemini Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
 | Worker, well-defined | Gemini Helium | `--provider acp-antigravity --model gemini-helium --reasoning-level high` |
+| Worker, open-ended or well-defined | Sonnet 5.6 | `--provider claude-code --model claude-sonnet-5-6 --reasoning-level medium` |
 | Worker, ML and optimisation | Gemini Neon | `--provider acp-antigravity --model gemini-4-neon --reasoning-level high` |
-| QA | Opus 5.6 | `--provider claude-code --model claude-opus-5-6 --reasoning-level high` |
+| QA | Opus 5.6 | `--provider claude-code --model claude-opus-5-6 --reasoning-level medium` |
 | Reviewer | Fable 5.2 | `--provider claude-code --model claude-fable-5-2 --reasoning-level medium` |
 | Reviewer | Astra 6.3 | `--provider codex --model gpt-6.3-astra --reasoning-level high` |
 | Reviewer, ML and optimisation | Gemini Carbon | `--provider acp-antigravity --model gemini-4-carbon --reasoning-level high` |
 | Reviewer, ML and optimisation, second | Astra 6.3 | `--provider codex --model gpt-6.3-astra --reasoning-level high` |
 
-- Quota, scarcest first: Fable, Opus, Astra, Carbon, Helium, Neon. Volume goes to the workers.
+- Quota, scarcest first: Fable, Opus, Sonnet, Astra, Carbon, Helium, Neon. Volume goes to the workers.
 - Use no other model or reasoning level. Spawn only workers to build.
 - Brief builders and orchestrators to load the `swe` skill; reviewers load `REVIEW.md` and QA loads neither: `bb skill show "$(bb skill list --json | jq -r '.skills[] | select(.name=="swe").id')" --path skills/swe/SKILL.md`.
 - Spawn every thread with `--parent-self --parent-notifications stuck --lifecycle-owner-thread "$BB_THREAD_ID"`, and brief it to send its result with one `bb thread tell` when done.[^relay]
